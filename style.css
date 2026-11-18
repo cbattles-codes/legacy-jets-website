@@ -1,0 +1,238 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+
+/* Global page colors, typography, and spacing */
+:root {
+    --black: #0A0A0A;
+    --gold: #C6A45B;
+    --white: #FFFFFF;
+    --charcoal: #1C1C1C;
+    --heading-font: "Playfair Display", Georgia, "Times New Roman", serif;
+    --body-font: "Montserrat", Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--black);
+    color: var(--white);
+    font-family: var(--body-font);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--gold);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* Header, company name, and navigation */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem 8%;
+    background-color: var(--black);
+    border-bottom: 1px solid var(--gold);
+}
+
+header > a {
+    color: var(--gold);
+    font-family: var(--heading-font);
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    color: var(--white);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* Hero image and headline */
+#home {
+    position: relative;
+    display: grid;
+    aspect-ratio: 16 / 9;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--charcoal);
+}
+
+#home::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10, 10, 10, 0.68), rgba(10, 10, 10, 0.18));
+    content: "";
+}
+
+#home img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+#home > div {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    padding: 4rem 8%;
+}
+
+h1,
+h2 {
+    color: var(--gold);
+    font-family: var(--heading-font);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h1 {
+    margin: 0 0 1rem;
+    max-width: 780px;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+}
+
+#home p {
+    margin: 0 0 2rem;
+    font-size: 1.2rem;
+}
+
+/* Gold call-to-action link styled as a button */
+#home > div > a {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border: 2px solid var(--gold);
+    border-radius: 2px;
+    background-color: var(--gold);
+    color: var(--black);
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#home > div > a:hover {
+    background-color: transparent;
+    color: var(--gold);
+}
+
+/* Introduction, services, and safety content */
+main > section:not(#home) {
+    padding: 3.5rem max(8%, calc((100% - 1100px) / 2));
+}
+
+#about,
+#safety {
+    background-color: var(--charcoal);
+}
+
+#services {
+    background-color: var(--black);
+}
+
+main > section:not(#home) h2 {
+    margin-top: 0;
+    font-size: 2rem;
+}
+
+main > section:not(#home) p {
+    max-width: 760px;
+    margin-bottom: 0;
+    color: #E5E5E5;
+}
+
+/* Contact area and email link */
+#contact {
+    border-top: 1px solid rgba(198, 164, 91, 0.45);
+}
+
+#contact a {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    padding: 1rem 8%;
+    background-color: var(--black);
+    color: #C8C8C8;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Stack header and content comfortably on narrow screens */
+@media (max-width: 640px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 6%;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        justify-content: flex-start;
+        gap: 0.75rem 1.25rem;
+    }
+
+    #home {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+    }
+
+    #home img {
+        object-fit: cover;
+    }
+
+    #home > div {
+        padding: 3rem 6%;
+    }
+
+    #home::after {
+        background: rgba(10, 10, 10, 0.42);
+    }
+
+    h1 {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+
+    main > section:not(#home) {
+        padding: 2.5rem 6%;
+    }
+}
