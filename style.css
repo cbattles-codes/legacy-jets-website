@@ -161,6 +161,27 @@ main > section:not(#home) {
     background-color: var(--black);
 }
 
+#home-video {
+    background-color: var(--charcoal);
+}
+
+#home-video h2 {
+    text-align: center;
+}
+
+.home-video {
+    display: block;
+    width: 100%;
+    max-width: 40rem;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid rgba(198, 164, 91, 0.5);
+    background-color: var(--black);
+    object-fit: cover;
+    object-position: center 70%;
+}
+
 main > section:not(#home) h2 {
     margin-top: 0;
     font-size: 2rem;
@@ -180,6 +201,78 @@ main > section:not(#home) p {
 #contact a {
     color: var(--gold);
     font-weight: bold;
+}
+
+/* Shared interior-page content */
+.content-page {
+    background-color: var(--black);
+}
+
+.content-page > .page-intro {
+    background-color: var(--charcoal);
+}
+
+.content-page > .page-intro h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.content-page > .page-intro p {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+}
+
+.content-page > .content-section:nth-of-type(even) {
+    background-color: var(--charcoal);
+}
+
+.content-section h2 {
+    font-size: 1.75rem;
+}
+
+.safety-video {
+    display: block;
+    width: 100%;
+    max-width: 50rem;
+    height: auto;
+    border: 1px solid rgba(198, 164, 91, 0.5);
+    background-color: var(--charcoal);
+}
+
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.travel-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--white);
+    text-align: left;
+}
+
+.travel-table caption {
+    margin-bottom: 0.75rem;
+    color: #E5E5E5;
+    text-align: left;
+}
+
+.travel-table th,
+.travel-table td {
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(198, 164, 91, 0.5);
+    vertical-align: top;
+}
+
+.travel-table thead th {
+    background-color: var(--charcoal);
+    color: var(--gold);
+    font-family: var(--heading-font);
+}
+
+.travel-table tbody th {
+    color: var(--gold);
+    font-weight: 600;
 }
 
 /* Footer */
